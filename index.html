@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade with Sudarshan - Market Insights & Price Action Hub</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1747677313646690');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1747677313646690&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-base: #f0f4f8;
+      --card-bg: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --brand-navy: #0f2a4a;
+      --brand-blue: #1d4ed8;
+      --emerald: #059669;
+      --emerald-bright: #10b981;
+      --emerald-dark: #047857;
+      --border-subtle: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 10% 10%, rgba(29, 78, 216, 0.08) 0px, transparent 50%),
+        radial-gradient(at 90% 90%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .terminal-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 410px;
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 30px 24px 26px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 20px 45px -10px rgba(15, 23, 42, 0.09),
+        0 4px 16px -2px rgba(15, 23, 42, 0.04),
+        0 0 0 1px rgba(15, 23, 42, 0.05);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 24px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.2px;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--emerald-dark);
+      font-weight: 700;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--emerald-bright);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    @keyframes avatarPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 25px rgba(29, 78, 216, 0.18);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 14px 32px rgba(29, 78, 216, 0.3);
+      }
+    }
+
+    .avatar-container {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #10b981 100%);
+      animation: avatarPulse 3s ease-in-out infinite;
+    }
+
+    .avatar-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      display: block;
+      background-color: #e2e8f0;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 30px;
+      height: 30px;
+      background: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--brand-navy);
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      padding: 0 6px;
+    }
+
+    .tagline span {
+      color: var(--brand-blue);
+      font-weight: 600;
+      background: rgba(29, 78, 216, 0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--brand-navy);
+      margin-bottom: 2px;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    @keyframes ctaBouncePulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 24px -4px rgba(5, 150, 105, 0.42);
+      }
+      50% {
+        transform: scale(1.025);
+        box-shadow: 0 16px 32px -4px rgba(5, 150, 105, 0.56);
+      }
+    }
+
+    .cta-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      margin-bottom: 18px;
+      animation: ctaBouncePulse 2.4s ease-in-out infinite;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .cta-button:hover {
+      animation-play-state: paused;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      transform: translateY(-2px);
+    }
+
+    .cta-button:active {
+      transform: scale(0.98);
+    }
+
+    .checklist {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      text-align: left;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(29, 78, 216, 0.12);
+      color: var(--brand-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+      font-size: 11px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .agency-tag {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .agency-tag a {
+      color: var(--brand-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .agency-tag a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="terminal-card">
+    <div class="top-bar">
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        <span>OPEN ACCESS</span>
+      </div>
+      <span>NIFTY &bull; BANKNIFTY &bull; STOCKS</span>
+    </div>
+
+    <div class="avatar-container">
+      <img
+        id="profileImage"
+        src="https://srmin.site/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-19-at-2.24.39-AM.jpeg"
+        alt="Trade with Sudarshan"
+      />
+      <div class="avatar-badge" title="Verified Community">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="#1d4ed8"/>
+          <path d="M8 12.2L10.8 15L16.2 9.5" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="brand-name">Trade with Sudarshan</h1>
+    <p class="tagline">
+      Trusted <span>Price Action &amp; Chart Analysis</span> community with daily market education
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-value">100% Free</div>
+        <div class="stat-label">Telegram Access</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">Daily Levels</div>
+        <div class="stat-label">Market Study Charts</div>
+      </div>
+    </div>
+
+    <a
+      id="telegramCta"
+      class="cta-button"
+      href="https://t.me/+ga4G4nXC75xkMzFl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      <span>Join Telegram Channel</span>
+    </a>
+
+    <div class="checklist">
+      <div class="check-item">
+        <span class="check-circle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </span>
+        <span>Structured Index &amp; Chart Breakdowns</span>
+      </div>
+      <div class="check-item">
+        <span class="check-circle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </span>
+        <span>Risk Management &amp; Trading Discipline</span>
+      </div>
+      <div class="check-item">
+        <span class="check-circle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </span>
+        <span>Transparent &amp; Educational Community</span>
+      </div>
+    </div>
+
+    <footer class="footer-note">
+      <p>Educational purpose only. We are not SEBI registered. No investment or trading advice.</p>
+      <p class="agency-tag">
+        Managed by <a href="https://t.me/+G2yH9PFXXfw1YWQ9" target="_blank" rel="noopener noreferrer">SR Agency</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const ctaBtn = document.getElementById('telegramCta');
+    let hasInteracted = false;
+
+    ['mousemove', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, () => { hasInteracted = true; }, { once: true, passive: true });
+    });
+
+    ctaBtn.addEventListener('click', function (e) {
+      if (!e.isTrusted && !hasInteracted) {
+        e.preventDefault();
+        return;
+      }
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead');
+      }
+    });
+  </script>
+
+</body>
+</html>
